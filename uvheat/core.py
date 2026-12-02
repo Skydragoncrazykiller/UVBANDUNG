@@ -234,22 +234,22 @@ def segmen_of_hour(h: int) -> str:
 
 
 # Skala indeks UV WHO/WMO. (batas_bawah, kode, label, warna_latar, warna_teks)
-UV_LEVELS = [
-    (0.0, 0, "Rendah", "#2e8b3d", "#ffffff"),
-    (3.0, 1, "Sedang", "#f2d600", "#1b1b1b"),
-    (6.0, 2, "Tinggi", "#f28a00", "#1b1b1b"),
-    (8.0, 3, "Sangat tinggi", "#d62f2f", "#ffffff"),
-    (11.0, 4, "Ekstrem", "#6a4bc4", "#ffffff"),
+UV_LEVELS = [   # warna mengikuti infografis poster
+    (0.0, 0, "Rendah", "#c4ffac", "#1b1b1b"),
+    (3.0, 1, "Sedang", "#fdffbb", "#1b1b1b"),
+    (6.0, 2, "Tinggi", "#ffc8a3", "#1b1b1b"),
+    (8.0, 3, "Sangat tinggi", "#ff9292", "#1b1b1b"),
+    (11.0, 4, "Ekstrem", "#d598ff", "#1b1b1b"),
 ]
 UV_NONE = ("Tidak ada", "#d9dee3", "#33404d")
 
 # Heat index NWS (ambang dari °F: 80/90/103/125 °F = 26,7/32,2/39,4/51,7 °C)
 HI_LEVELS = [
-    (-99.0, 0, "Aman", "#2e8b3d", "#ffffff"),
-    (26.7, 1, "Waspada", "#f2d600", "#1b1b1b"),
-    (32.2, 2, "Sangat waspada", "#f28a00", "#1b1b1b"),
-    (39.4, 3, "Bahaya", "#d62f2f", "#ffffff"),
-    (51.7, 4, "Sangat bahaya", "#7f1d1d", "#ffffff"),
+    (-99.0, 0, "Aman", "#90ff61", "#1b1b1b"),
+    (26.7, 1, "Waspada", "#fcff84", "#1b1b1b"),
+    (32.2, 2, "Sangat waspada", "#ffa367", "#1b1b1b"),
+    (39.4, 3, "Bahaya", "#ff5757", "#1b1b1b"),
+    (51.7, 4, "Sangat bahaya", "#ce3a3a", "#1b1b1b"),
 ]
 
 

@@ -80,7 +80,7 @@ header p{margin:0;color:var(--mut)}
 .kpi .l{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
 .kpi .v{font-size:1.9rem;font-weight:650;line-height:1.2;margin:4px 0;font-variant-numeric:tabular-nums}
 .kpi .s{color:var(--mut);font-size:.86rem}
-.pill{display:inline-block;white-space:nowrap;padding:1px 9px;border-radius:999px;font-size:.78rem;font-weight:600;vertical-align:middle}
+.pill{display:inline-block;white-space:nowrap;padding:1px 9px;border:1px solid rgba(0,0,0,.22);border-radius:999px;font-size:.78rem;font-weight:600;vertical-align:middle}
 h2{font-size:1.05rem;margin:32px 0 10px;font-weight:650}
 .tablewrap{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow-x:auto}
 table{border-collapse:collapse;width:100%;min-width:860px}
@@ -93,7 +93,7 @@ td .n{font-variant-numeric:tabular-nums;font-weight:650}
 td small{color:var(--mut);font-size:.82rem}
 td ul{margin:0;padding-left:18px}td li{margin:1px 0}
 .stale{display:none;margin-top:6px;color:#b45309;font-size:.85rem}
-.dot{display:inline-block;width:.8em;height:.8em;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.dot{border:1px solid rgba(0,0,0,.25);display:inline-block;width:.8em;height:.8em;border-radius:50%;margin-right:6px;vertical-align:-1px}
 .src{margin:6px 2px 0;color:var(--mut);font-size:.8rem}
 .ref table{min-width:640px}.ref td.n,.ref th:first-child{white-space:nowrap}
 .charts{display:grid;gap:14px}
@@ -118,11 +118,15 @@ def _tindakan_ul(teks) -> str:
 
 def _ref_tables() -> str:
     """Tabel dasar klasifikasi (UV, heat index, tanda tubuh) mengikuti infografis draf materi kelompok."""
-    uv_rows = [  # (rentang, indeks kategori di UV_LEVELS, kunci tindakan)
-        ("0–2", 0, 1), ("3–5", 1, 2), ("6–7", 2, 3), ("8–10", 3, 4), ("≥ 11", 4, 4)]
+    uv_rows = [  # (rentang, indeks kategori di UV_LEVELS, kunci tindakan, dampak menurut infografis)
+        ("0–2", 0, 1, "Risiko kecil, aman beraktivitas di luar"),
+        ("3–5", 1, 2, "Kulit bisa kemerahan jika terpapar lama"),
+        ("6–7", 2, 3, "Kulit terbakar dalam ±30 menit"),
+        ("8–10", 3, 4, "Kulit terbakar &lt;20 menit, risiko mata dan kulit meningkat"),
+        ("≥ 11", 4, 4, "Kulit terbakar ±10 menit, kerusakan sangat cepat")]
     r1 = "".join(
         f"<tr><td class='n'>{rng}</td><td>{_pill(UV_LEVELS[i][2], UV_LEVELS[i][3], UV_LEVELS[i][4])}</td>"
-        f"<td>{_tindakan_ul(UV_TINDAKAN[a])}</td></tr>" for rng, i, a in uv_rows)
+        f"<td>{dampak}</td><td>{_tindakan_ul(UV_TINDAKAN[a])}</td></tr>" for rng, i, a, dampak in uv_rows)
     hi_rows = [
         ("&lt; 26,7 °C<br><small>&lt; 80 °F</small>", 0, "Belum ada risiko berarti."),
         ("26,7–32,1 °C<br><small>80–89 °F</small>", 1, "Kelelahan mungkin terjadi pada paparan lama dan/atau aktivitas fisik."),
@@ -133,13 +137,13 @@ def _ref_tables() -> str:
         f"<tr><td class='n'>{rng}</td><td>{_pill(HI_LEVELS[i][2], HI_LEVELS[i][3], HI_LEVELS[i][4])}</td>"
         f"<td>{html.escape(dampak)}</td><td>{_tindakan_ul(HI_TINDAKAN[i]) if HI_TINDAKAN[i] else '–'}</td></tr>"
         for rng, i, dampak in hi_rows)
-    tubuh = [("#2e8b3d", "Cukup", "Urin bening, pucat, atau kuning muda", "Pertahankan kebiasaan minum"),
-             ("#f2d600", "Mulai kurang", "Haus, mulut atau bibir kering, urin kuning pekat", "Segera minum, lalu cari tempat teduh"),
-             ("#d62f2f", "Dehidrasi", "Pusing, lemas, sakit kepala, urin gelap",
+    tubuh = [("#90ff61", "Cukup", "Urin bening, pucat, atau kuning muda", "Pertahankan kebiasaan minum"),
+             ("#fcff84", "Mulai kurang", "Haus, mulut atau bibir kering, urin kuning pekat", "Segera minum, lalu cari tempat teduh"),
+             ("#ff5757", "Dehidrasi", "Pusing, lemas, sakit kepala, urin gelap",
               "Berhenti beraktivitas, berteduh, minum bertahap; cari bantuan medis bila tidak membaik")]
     r3 = "".join(f"<tr><td><span class='dot' style='background:{c}'></span>{t}</td><td>{html.escape(tanda)}</td><td>{html.escape(aksi)}</td></tr>"
                  for c, t, tanda, aksi in tubuh)
-    return f"""<h2>Indeks UV</h2><div class="tablewrap ref"><table><thead><tr><th>Indeks UV</th><th>Kategori</th><th>Tindakan</th></tr></thead><tbody>{r1}</tbody></table></div>
+    return f"""<h2>Indeks UV</h2><div class="tablewrap ref"><table><thead><tr><th>Indeks UV</th><th>Kategori</th><th>Dampak</th><th>Tindakan</th></tr></thead><tbody>{r1}</tbody></table></div>
 <p class="src">Klasifikasi: WHO, WMO, UNEP, ICNIRP (2002), diikuti BMKG. Perlindungan dianjurkan mulai UV 3.</p>
 <h2>Heat index</h2><div class="tablewrap ref"><table><thead><tr><th>Heat index</th><th>Kategori</th><th>Dampak bagi tubuh</th><th>Tindakan</th></tr></thead><tbody>{r2}</tbody></table></div>
 <p class="src">Klasifikasi: US National Weather Service.</p>
@@ -186,7 +190,7 @@ def html_page(seg_df: pd.DataFrame, df_hari: pd.DataFrame, updated: pd.Timestamp
 
 
 # --------------------------------------------------------------------- grafik
-UV_BANDS = [(0, 3, "#2e8b3d"), (3, 6, "#f2d600"), (6, 8, "#f28a00"), (8, 11, "#d62f2f"), (11, 16, "#6a4bc4")]
+UV_BANDS = [(0, 3, "#8fe36b"), (3, 6, "#f2f27a"), (6, 8, "#ffa874"), (8, 11, "#ff6b6b"), (11, 16, "#b36bff")]
 _STYLE = {"axes.spines.top": False, "axes.spines.right": False, "axes.edgecolor": "#8a949e",
           "axes.labelcolor": "#33404d", "xtick.color": "#33404d", "ytick.color": "#33404d"}
 
