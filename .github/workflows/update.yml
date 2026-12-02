@@ -2,7 +2,7 @@ name: Update UV & Heat Index
 
 on:
   schedule:
-    - cron: "17 * * * *"      # tiap jam, menit ke-17 (UTC); GitHub boleh telat beberapa menit
+    - cron: "7,37 * * * *"    # tiap 30 menit; jadwal GitHub bersifat best-effort dan sering terlewat, jadi dirapatkan
   workflow_dispatch: {}        # tombol "Run workflow" manual
 
 permissions:

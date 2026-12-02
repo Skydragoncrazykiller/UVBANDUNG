@@ -54,6 +54,25 @@ ENS_VARS = ["temperature_2m", "relative_humidity_2m", "cloud_cover", "uv_index"]
 # ----------------------------------------------------------------------------
 # 2. AMBIL DATA
 # ----------------------------------------------------------------------------
+def _get(url: str, params: dict, timeout: int = 60, tries: int = 4, session=None):
+    """GET dengan percobaan ulang (jeda 3, 8, 15 dtk) untuk galat jaringan/timeout/5xx sementara."""
+    import time
+    s = session or requests
+    for i in range(tries):
+        try:
+            r = s.get(url, params=params, timeout=timeout)
+            if r.status_code >= 500 or r.status_code == 429:
+                raise requests.HTTPError(f"HTTP {r.status_code}", response=r)
+            r.raise_for_status()
+            return r
+        except (requests.Timeout, requests.ConnectionError, requests.HTTPError) as e:
+            status = getattr(getattr(e, "response", None), "status_code", None)
+            if (status is not None and status < 500 and status != 429) or i == tries - 1:
+                raise
+            print(f"[ulang {i + 1}/{tries - 1}] {type(e).__name__}: {str(e)[:100]}")
+            time.sleep((3, 8, 15)[min(i, 2)])
+
+
 def _to_df(payload: dict) -> pd.DataFrame:
     h = payload["hourly"]
     df = pd.DataFrame(h)
@@ -63,12 +82,10 @@ def _to_df(payload: dict) -> pd.DataFrame:
 
 def fetch_forecast(past_days: int = 2, forecast_days: int = 3, session=None) -> pd.DataFrame:
     """Data per jam: past_days ke belakang + forecast_days ke depan (termasuk hari ini)."""
-    s = session or requests
-    r = s.get(FORECAST_URL, timeout=30, params={
+    r = _get(FORECAST_URL, {
         "latitude": LAT, "longitude": LON, "hourly": ",".join(HOURLY_VARS),
         "timezone": TZ, "past_days": past_days, "forecast_days": forecast_days,
-    })
-    r.raise_for_status()
+    }, session=session)
     return add_indices(_to_df(r.json()))
 
 
@@ -78,23 +95,20 @@ def fetch_historical(start: str, end: str, session=None) -> pd.DataFrame:
     s = session or requests
     out = []
     for a, b in _chunks(pd.Timestamp(start), pd.Timestamp(end)):
-        r = s.get(HISTORICAL_URL, timeout=60, params={
+        r = _get(HISTORICAL_URL, {
             "latitude": LAT, "longitude": LON, "hourly": ",".join(HOURLY_VARS),
             "timezone": TZ, "start_date": a.date().isoformat(), "end_date": b.date().isoformat(),
-        })
-        r.raise_for_status()
+        }, session=session)
         out.append(_to_df(r.json()))
     return add_indices(pd.concat(out, ignore_index=True).drop_duplicates("time"))
 
 
 def fetch_model(model: str, past_days: int = 0, forecast_days: int = 2, session=None) -> pd.DataFrame:
     """Data per jam dari SATU model tertentu (untuk membandingkan antar-model)."""
-    s = session or requests
-    r = s.get(FORECAST_URL, timeout=30, params={
+    r = _get(FORECAST_URL, {
         "latitude": LAT, "longitude": LON, "hourly": ",".join(HOURLY_VARS), "models": model,
         "timezone": TZ, "past_days": past_days, "forecast_days": forecast_days,
-    })
-    r.raise_for_status()
+    }, session=session)
     df = _to_df(r.json())
     df.columns = [c[: -len(model) - 1] if c.endswith("_" + model) else c for c in df.columns]
     if "uv_index" not in df or df["uv_index"].isna().all():
@@ -128,10 +142,9 @@ def fetch_ensemble_mean(models=None, forecast_days: int = 1, session=None, statu
         got = {}
         for v in ENS_VARS:          # per variabel, supaya satu nama salah tidak menggagalkan semuanya
             try:
-                r = s.get(ENSEMBLE_URL, timeout=30, params={
+                r = _get(ENSEMBLE_URL, {
                     "latitude": LAT, "longitude": LON, "hourly": f"{v},{v}_spread", "models": m,
-                    "timezone": TZ, "forecast_days": forecast_days})
-                r.raise_for_status()
+                    "timezone": TZ, "forecast_days": forecast_days}, tries=2, session=session)
                 h = pd.DataFrame(r.json()["hourly"])
                 h.columns = [c[: -len(m) - 1] if c.endswith("_" + m) else c for c in h.columns]
                 if v not in h or f"{v}_spread" not in h or h[f"{v}_spread"].isna().all():
@@ -158,10 +171,9 @@ def fetch_cams_uv(forecast_days: int = 1, session=None, status: dict | None = No
     """UV per jam dari CAMS (Air Quality API): sumber independen terhadap UV berbasis GFS. None bila gagal."""
     s = session or requests
     try:
-        r = s.get(AIRQ_URL, timeout=30, params={
+        r = _get(AIRQ_URL, {
             "latitude": LAT, "longitude": LON, "hourly": "uv_index,uv_index_clear_sky",
-            "timezone": TZ, "forecast_days": forecast_days, "domains": "cams_global"})
-        r.raise_for_status()
+            "timezone": TZ, "forecast_days": forecast_days, "domains": "cams_global"}, tries=2, session=session)
         df = pd.DataFrame(r.json()["hourly"]).rename(columns={"uv_index": "uv_cams", "uv_index_clear_sky": "uv_cams_clear"})
         df["time"] = pd.to_datetime(df["time"])
         if df["uv_cams"].isna().all():
@@ -237,7 +249,7 @@ HI_LEVELS = [
     (26.7, 1, "Waspada", "#f2d600", "#1b1b1b"),
     (32.2, 2, "Sangat waspada", "#f28a00", "#1b1b1b"),
     (39.4, 3, "Bahaya", "#d62f2f", "#ffffff"),
-    (51.7, 4, "Sangat bahaya", "#6a4bc4", "#ffffff"),
+    (51.7, 4, "Sangat bahaya", "#7f1d1d", "#ffffff"),
 ]
 
 
@@ -511,4 +523,25 @@ def teks_kepastian(r) -> str:
         out += f" · CAMS {fmt_id(cams)}"
     if getattr(r, "skenario_terburuk", False):
         out += " · skenario terburuk"
+    return out
+
+
+def poin_tindakan(teks: str) -> list[str]:
+    """Pecah kalimat tindakan menjadi poin pendek (per kalimat dan per titik koma)."""
+    import re
+    out = []
+    for kal in re.split(r"(?<=\.)\s+", teks.strip()):
+        for p in kal.rstrip(".").split("; "):
+            p = p.strip()
+            if p:
+                out.append(p[0].upper() + p[1:])
+    return out
+
+
+def rentang_std(r) -> list[str]:
+    """Kisaran UV dan heat index (hasil gabungan ±1 SD, pembanding, dan CAMS) tanpa penjelasan tambahan."""
+    out = []
+    if not (r.uv_hi < 0.5 and r.uv_max < 0.5):
+        out.append(f"UV {fmt_id(r.uv_lo)}–{fmt_id(r.uv_hi)}")
+    out.append(f"HI {fmt_id(r.hi_lo, 0)}–{fmt_id(r.hi_hi, 0)} °C")
     return out

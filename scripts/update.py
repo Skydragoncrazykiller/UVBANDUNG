@@ -82,6 +82,10 @@ def fixture_sources(df: pd.DataFrame, now: pd.Timestamp):
 
 def append_uncertainty_log(seg: pd.DataFrame, now: pd.Timestamp) -> None:
     """Catat tiap jam: UV utama vs CAMS dan SD ensemble, untuk membangun riwayat perbandingan antar-sumber."""
+    if UNC_CSV.exists():   # satu catatan per jam saja (workflow berjalan lebih sering dari itu)
+        last = pd.read_csv(UNC_CSV, usecols=["dicatat_wib"]).iloc[-1, 0]
+        if str(last)[:13] == now.strftime("%Y-%m-%d %H"):
+            return
     cols = ["segmen", "uv_max", "uv_cams", "uv_sd", "hi_max", "hi_sd", "sd_sumber"]
     cur = seg[cols].copy()
     cur.insert(0, "tanggal", now.date().isoformat())

@@ -224,7 +224,7 @@ print("Jam dengan ≥80% hari UV<3:", ", ".join(f"{j:02d}:00" for j in jam_aman)
 
 md("""
 ## 10. Prakiraan HARI INI → tabel tindakan
-Data langsung dari Open-Meteo Forecast API. Tindakan disusun dari aturan di `UV_TINDAKAN` dan `HI_TINDAKAN` pada sel inti (bisa Anda ubah). Kolom **Kepastian** memakai pembanding UV independen (CAMS dan spread ensemble, seksi 11F) serta galat input heat index; bila tidak ada pembanding independen, labelnya "Tidak dapat dinilai" karena UV antar-model Open-Meteo berasal dari sumber yang sama; bila kisarannya melintasi kategori yang lebih berat, tindakan memakai **skenario terburuk** (dicatat pada kolom Kepastian).
+Data langsung dari Open-Meteo Forecast API. Tindakan disusun dari aturan di `UV_TINDAKAN` dan `HI_TINDAKAN` pada sel inti (bisa Anda ubah). Kolom **Std** menampilkan kisaran UV dan heat index (± 1 simpangan baku ensemble, pembanding, dan UV CAMS; seksi 11F); bila batas atasnya melintasi kategori yang lebih berat, tindakan memakai batas atas itu.
 """)
 code("""
 live = fetch_forecast(past_days=1, forecast_days=2)
@@ -247,9 +247,9 @@ tabel = seg.assign(
     UV=lambda d: [f"{fmt_id(v)} {l}" if v >= .5 else l for v, l in zip(d.uv_max, d.uv_label)],
     HeatIndex=lambda d: [f"{fmt_id(v)} °C {l}" for v, l in zip(d.hi_max, d.hi_label)],
     SuhuRH=lambda d: d.suhu_mean.astype(int).astype(str) + " °C / " + d.rh_mean.astype(str) + "%",
-    Kepastian=lambda d: [teks_kepastian(r) for r in d.itertuples()],
-)[["segmen", "jam", "status", "UV", "HeatIndex", "SuhuRH", "Kepastian", "tindakan"]]
-tabel.columns = ["Segmen", "Jam (WIB)", "Status", "UV maks", "Heat index maks", "Suhu / RH", "Kepastian (kisaran)", "Yang sebaiknya dilakukan"]
+    Std=lambda d: [" · ".join(rentang_std(r)) for r in d.itertuples()],
+)[["segmen", "jam", "status", "UV", "HeatIndex", "SuhuRH", "Std", "tindakan"]]
+tabel.columns = ["Segmen", "Jam (WIB)", "Status", "UV maks", "Heat index maks", "Suhu / RH", "Std (kisaran)", "Yang sebaiknya dilakukan"]
 gaya = (tabel.style.hide(axis="index")
         .apply(lambda c: [f"background-color:{b};color:{f};font-weight:600" for b, f in zip(seg.uv_bg, seg.uv_fg)], subset=["UV maks"])
         .apply(lambda c: [f"background-color:{b};color:{f};font-weight:600" for b, f in zip(seg.hi_bg, seg.hi_fg)], subset=["Heat index maks"])
