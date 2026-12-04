@@ -10,19 +10,19 @@ Pemantauan intensitas sinar UV dan heat index di kampus ITB Ganesha, Bandung, pe
 ## Kondisi hari ini
 
 <!-- TODAY:START -->
-**Jumat, 4 Desember 2026** · 17:47 WIB
+**Sabtu, 5 Desember 2026** · 02:41 WIB
 
 | Puncak UV | Jam proteksi | Heat index maks |
 |---|---|---|
-| **8,8** Sangat tinggi (12:00) | 09:00–17:00 | **31,1 °C** Waspada |
+| **7,8** Tinggi (14:00) | 09:00–17:00 | **31,3 °C** Waspada |
 
 | Segmen | Jam (WIB) | UV maks | Heat index maks | Std | Tindakan |
 |---|---|---|---|---|---|
-| **Dini hari** | 00:00–06:00 | Tidak ada | **23,7 °C** Aman | HI 23–25 °C | • Tabir surya tidak diperlukan |
-| **Pagi** | 06:00–10:00 | **4,9** Sedang (09:00) | **26,4 °C** Aman | UV 4,9–5,2<br>HI 26–27 °C | • SPF 30+ dan kacamata hitam<br>• Cari teduh saat terik<br>• Bawa botol minum<br>• Minum sebelum haus<br>• Mendung tidak mengurangi risiko UV |
-| **Siang** | 10:00–15:00 | **8,8** Sangat tinggi (12:00) | **31,1 °C** Waspada | UV 8,2–8,8<br>HI 30–32 °C | • Hindari luar ruang tanpa naungan<br>• Bila perlu SPF 50+, topi, pakaian menutup<br>• Minum ±250 ml tiap jam secara perlahan<br>• Kurangi aktivitas berat<br>• Mendung tidak mengurangi risiko UV |
-| **Sore** (berlangsung) | 15:00–18:00 | **5,0** Sedang (15:00) | **30,7 °C** Waspada | UV 2,0–5,0<br>HI 29–32 °C | • SPF 30+ dan kacamata hitam<br>• Cari teduh saat terik<br>• Bawa botol minum<br>• Minum sebelum haus<br>• Mendung tidak mengurangi risiko UV<br>• Bawa payung |
-| **Malam** | 18:00–24:00 | Tidak ada | **26,2 °C** Aman | HI 25–27 °C | • Tabir surya tidak diperlukan<br>• Bawa botol minum<br>• Minum sebelum haus<br>• Bawa payung |
+| **Dini hari** (berlangsung) | 00:00–06:00 | Tidak ada | **22,0 °C** Aman | HI 21–24 °C | • Tabir surya tidak diperlukan |
+| **Pagi** | 06:00–10:00 | **4,3** Sedang (09:00) | **28,1 °C** Waspada | UV 4,3–4,8<br>HI 27–29 °C | • SPF 30+ dan kacamata hitam<br>• Cari teduh saat terik<br>• Bawa botol minum<br>• Minum sebelum haus |
+| **Siang** | 10:00–15:00 | **7,8** Tinggi (14:00) | **31,3 °C** Waspada | UV 6,3–7,8<br>HI 29–32 °C | • SPF 50+, topi, lengan panjang<br>• Ulangi tiap 2 jam<br>• Minum ±250 ml tiap jam secara perlahan<br>• Kurangi aktivitas berat<br>• Bawa payung |
+| **Sore** | 15:00–18:00 | **5,5** Sedang (15:00) | **29,4 °C** Waspada | UV 1,2–5,5<br>HI 28–31 °C | • SPF 30+ dan kacamata hitam<br>• Cari teduh saat terik<br>• Bawa botol minum<br>• Minum sebelum haus<br>• Mendung tidak mengurangi risiko UV |
+| **Malam** | 18:00–24:00 | Tidak ada | **24,9 °C** Aman | HI 24–26 °C | • Tabir surya tidak diperlukan |
 
 <sub>Data: Open-Meteo. Angka adalah keluaran model, bukan pengukuran sensor di ITB; lihat [METODOLOGI.md](METODOLOGI.md) untuk asumsi dan ketidakpastian.</sub>
 <!-- TODAY:END -->
@@ -35,20 +35,20 @@ Pemantauan intensitas sinar UV dan heat index di kampus ITB Ganesha, Bandung, pe
 <!-- HOURLY:START -->
 | Jam | UV | Heat index (°C) | Suhu (°C) | RH (%) | Awan (%) |
 |---:|---:|---:|---:|---:|---:|
-| 05:00 | 0,0 | 21,7 | 20,9 | 100 | 100 |
-| 06:00 | 0,1 | 21,5 | 20,8 | 99 | 100 |
-| 07:00 | 1,1 | 21,9 | 21,2 | 97 | 99 |
-| 08:00 | 2,9 | 24,4 | 23,7 | 86 | 100 |
-| 09:00 | 4,9 | 26,4 | 25,8 | 76 | 100 |
-| 10:00 | 6,8 | 29,5 | 27,4 | 70 | 99 |
-| 11:00 | 8,2 | 29,7 | 28,3 | 58 | 100 |
-| 12:00 | 8,8 | 29,9 | 29,3 | 49 | 100 |
-| 13:00 | 8,3 | 30,6 | 29,8 | 49 | 100 |
-| 14:00 | 6,8 | 31,1 | 29,5 | 55 | 100 |
-| 15:00 | 5,0 | 30,7 | 28,8 | 60 | 100 |
-| 16:00 | 3,4 | 30,3 | 28,5 | 61 | 98 |
-| 17:00 | 1,6 | 29,5 | 27,6 | 66 | 99 |
-| 18:00 | 0,2 | 26,2 | 25,6 | 76 | 98 |
+| 05:00 | 0,0 | 21,8 | 21,2 | 93 | 76 |
+| 06:00 | 0,1 | 22,3 | 21,7 | 90 | 92 |
+| 07:00 | 1,0 | 23,6 | 23,0 | 85 | 62 |
+| 08:00 | 2,6 | 25,4 | 24,9 | 76 | 17 |
+| 09:00 | 4,3 | 28,1 | 26,6 | 68 | 7 |
+| 10:00 | 7,0 | 29,7 | 28,1 | 61 | 14 |
+| 11:00 | 6,7 | 30,8 | 29,3 | 55 | 15 |
+| 12:00 | 7,7 | 31,3 | 30,2 | 50 | 39 |
+| 13:00 | 7,0 | 31,0 | 30,1 | 49 | 61 |
+| 14:00 | 7,8 | 29,1 | 27,8 | 59 | 64 |
+| 15:00 | 5,5 | 29,4 | 27,7 | 64 | 74 |
+| 16:00 | 3,5 | 28,2 | 26,6 | 70 | 62 |
+| 17:00 | 1,5 | 26,1 | 25,5 | 77 | 84 |
+| 18:00 | 0,2 | 24,9 | 24,2 | 85 | 96 |
 <!-- HOURLY:END -->
 
 </details>
