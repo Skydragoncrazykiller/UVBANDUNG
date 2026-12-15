@@ -10,19 +10,19 @@ Pemantauan intensitas sinar UV dan heat index di kampus ITB Ganesha, Bandung, pe
 ## Kondisi hari ini
 
 <!-- TODAY:START -->
-**Selasa, 15 Desember 2026** · 06:23 WIB
+**Rabu, 16 Desember 2026** · 00:00 WIB
 
 | Puncak UV | Jam proteksi | Heat index maks |
 |---|---|---|
-| **7,8** Tinggi (11:00) | 09:00–16:00 | **30,2 °C** Waspada |
+| **6,5** Tinggi (13:00) | 12:00–15:00 | **29,0 °C** Waspada |
 
 | Segmen | Jam (WIB) | UV maks | Heat index maks | Std | Tindakan |
 |---|---|---|---|---|---|
-| **Dini hari** | 00:00–06:00 | Tidak ada | **23,1 °C** Aman | HI 23–24 °C | • Tabir surya tidak diperlukan |
-| **Pagi** (berlangsung) | 06:00–10:00 | **5,2** Sedang (09:00) | **25,9 °C** Aman | UV 5,2–5,8<br>HI 25–28 °C | • SPF 30+ dan kacamata hitam<br>• Cari teduh saat terik<br>• Bawa botol minum<br>• Minum sebelum haus<br>• Mendung tidak mengurangi risiko UV |
-| **Siang** | 10:00–15:00 | **7,8** Tinggi (11:00) | **30,2 °C** Waspada | UV 7,8–9,8<br>HI 28–32 °C | • Hindari luar ruang tanpa naungan<br>• Bila perlu SPF 50+, topi, pakaian menutup<br>• Minum ±250 ml tiap jam secara perlahan<br>• Kurangi aktivitas berat<br>• Mendung tidak mengurangi risiko UV<br>• Bawa payung |
-| **Sore** | 15:00–18:00 | **4,8** Sedang (15:00) | **25,7 °C** Aman | UV 1,6–4,8<br>HI 25–29 °C | • SPF 30+ dan kacamata hitam<br>• Cari teduh saat terik<br>• Bawa botol minum<br>• Minum sebelum haus<br>• Mendung tidak mengurangi risiko UV<br>• Bawa payung |
-| **Malam** | 18:00–24:00 | Tidak ada | **23,8 °C** Aman | HI 23–25 °C | • Tabir surya tidak diperlukan<br>• Bawa payung |
+| **Dini hari** (berlangsung) | 00:00–06:00 | Tidak ada | **23,0 °C** Aman | HI 22–24 °C | • Tabir surya tidak diperlukan<br>• Bawa payung |
+| **Pagi** | 06:00–10:00 | **0,9** Rendah (09:00) | **26,9 °C** Waspada | UV 0,9–4,7<br>HI 24–29 °C | • SPF 30+ dan kacamata hitam<br>• Cari teduh saat terik<br>• Bawa botol minum<br>• Minum sebelum haus<br>• Mendung tidak mengurangi risiko UV |
+| **Siang** | 10:00–15:00 | **6,5** Tinggi (13:00) | **29,0 °C** Waspada | UV 6,5–6,8<br>HI 27–31 °C | • SPF 50+, topi, lengan panjang<br>• Ulangi tiap 2 jam<br>• Bawa botol minum<br>• Minum sebelum haus<br>• Mendung tidak mengurangi risiko UV<br>• Bawa payung |
+| **Sore** | 15:00–18:00 | **1,9** Rendah (15:00) | **24,6 °C** Aman | UV 1,1–1,9<br>HI 24–26 °C | • Aman di luar ruang<br>• Tabir surya opsional<br>• Bawa payung |
+| **Malam** | 18:00–24:00 | Tidak ada | **23,8 °C** Aman | HI 23–24 °C | • Tabir surya tidak diperlukan<br>• Bawa payung |
 
 <sub>Data: Open-Meteo. Angka adalah keluaran model, bukan pengukuran sensor di ITB; lihat [METODOLOGI.md](METODOLOGI.md) untuk asumsi dan ketidakpastian.</sub>
 <!-- TODAY:END -->
@@ -35,20 +35,20 @@ Pemantauan intensitas sinar UV dan heat index di kampus ITB Ganesha, Bandung, pe
 <!-- HOURLY:START -->
 | Jam | UV | Heat index (°C) | Suhu (°C) | RH (%) | Awan (%) |
 |---:|---:|---:|---:|---:|---:|
-| 05:00 | 0,0 | 22,8 | 22,2 | 90 | 97 |
-| 06:00 | 0,1 | 23,2 | 22,6 | 89 | 95 |
-| 07:00 | 1,0 | 24,6 | 23,9 | 86 | 87 |
-| 08:00 | 3,0 | 25,8 | 25,1 | 80 | 70 |
-| 09:00 | 5,2 | 25,9 | 25,3 | 78 | 74 |
-| 10:00 | 7,2 | 28,7 | 27,1 | 66 | 91 |
-| 11:00 | 7,8 | 28,5 | 26,8 | 69 | 96 |
-| 12:00 | 5,8 | 28,9 | 27,1 | 69 | 80 |
-| 13:00 | 5,5 | 30,2 | 27,7 | 71 | 92 |
-| 14:00 | 4,5 | 27,0 | 26,3 | 76 | 100 |
-| 15:00 | 4,8 | 25,7 | 25,0 | 81 | 100 |
-| 16:00 | 2,4 | 24,1 | 23,3 | 91 | 100 |
-| 17:00 | 1,1 | 24,0 | 23,3 | 90 | 100 |
-| 18:00 | 0,2 | 23,8 | 23,0 | 92 | 100 |
+| 05:00 | 0,0 | 22,1 | 21,6 | 89 | 95 |
+| 06:00 | 0,0 | 22,3 | 21,8 | 88 | 96 |
+| 07:00 | 0,2 | 23,9 | 23,3 | 85 | 99 |
+| 08:00 | 0,5 | 25,4 | 24,8 | 80 | 98 |
+| 09:00 | 0,9 | 26,9 | 26,3 | 74 | 95 |
+| 10:00 | 1,9 | 29,0 | 27,3 | 66 | 80 |
+| 11:00 | 3,0 | 26,9 | 26,3 | 73 | 98 |
+| 12:00 | 4,3 | 28,4 | 26,4 | 79 | 100 |
+| 13:00 | 6,5 | 28,8 | 26,7 | 76 | 100 |
+| 14:00 | 6,3 | 25,2 | 24,5 | 84 | 100 |
+| 15:00 | 1,9 | 24,6 | 23,8 | 92 | 100 |
+| 16:00 | 0,3 | 24,6 | 23,8 | 91 | 100 |
+| 17:00 | 0,1 | 24,3 | 23,4 | 94 | 100 |
+| 18:00 | 0,1 | 23,8 | 22,9 | 97 | 100 |
 <!-- HOURLY:END -->
 
 </details>
