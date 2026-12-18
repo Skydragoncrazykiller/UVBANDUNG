@@ -10,19 +10,19 @@ Pemantauan intensitas sinar UV dan heat index di kampus ITB Ganesha, Bandung, pe
 ## Kondisi hari ini
 
 <!-- TODAY:START -->
-**Jumat, 18 Desember 2026** · 09:07 WIB
+**Jumat, 18 Desember 2026** · 15:07 WIB
 
 | Puncak UV | Jam proteksi | Heat index maks |
 |---|---|---|
-| **7,3** Tinggi (11:00) | 09:00–16:00 | **30,3 °C** Waspada |
+| **7,1** Tinggi (11:00) | 09:00–16:00 | **29,5 °C** Waspada |
 
 | Segmen | Jam (WIB) | UV maks | Heat index maks | Std | Tindakan |
 |---|---|---|---|---|---|
 | **Dini hari** | 00:00–06:00 | Tidak ada | **23,5 °C** Aman | HI 23–24 °C | • Tabir surya tidak diperlukan<br>• Bawa payung |
-| **Pagi** (berlangsung) | 06:00–10:00 | **4,7** Sedang (09:00) | **24,6 °C** Aman | UV 4,0–4,7<br>HI 24–28 °C | • SPF 30+ dan kacamata hitam<br>• Cari teduh saat terik<br>• Bawa botol minum<br>• Minum sebelum haus<br>• Mendung tidak mengurangi risiko UV |
-| **Siang** | 10:00–15:00 | **7,3** Tinggi (11:00) | **30,3 °C** Waspada | UV 7,3–8,5<br>HI 28–33 °C | • Hindari luar ruang tanpa naungan<br>• Bila perlu SPF 50+, topi, pakaian menutup<br>• Minum ±250 ml tiap jam secara perlahan<br>• Kurangi aktivitas berat<br>• Mendung tidak mengurangi risiko UV<br>• Bawa payung |
-| **Sore** | 15:00–18:00 | **4,8** Sedang (15:00) | **24,7 °C** Aman | UV 1,3–4,8<br>HI 23–29 °C | • SPF 30+ dan kacamata hitam<br>• Cari teduh saat terik<br>• Bawa botol minum<br>• Minum sebelum haus<br>• Mendung tidak mengurangi risiko UV<br>• Bawa payung |
-| **Malam** | 18:00–24:00 | Tidak ada | **23,4 °C** Aman | HI 23–25 °C | • Tabir surya tidak diperlukan<br>• Bawa payung |
+| **Pagi** | 06:00–10:00 | **4,9** Sedang (09:00) | **28,0 °C** Waspada | UV 4,0–4,9<br>HI 25–31 °C | • SPF 30+ dan kacamata hitam<br>• Cari teduh saat terik<br>• Bawa botol minum<br>• Minum sebelum haus<br>• Mendung tidak mengurangi risiko UV |
+| **Siang** | 10:00–15:00 | **7,1** Tinggi (11:00) | **29,5 °C** Waspada | UV 7,1–8,5<br>HI 28–31 °C | • Hindari luar ruang tanpa naungan<br>• Bila perlu SPF 50+, topi, pakaian menutup<br>• Bawa botol minum<br>• Minum sebelum haus<br>• Mendung tidak mengurangi risiko UV<br>• Bawa payung |
+| **Sore** (berlangsung) | 15:00–18:00 | **3,9** Sedang (15:00) | **25,6 °C** Aman | UV 1,3–3,9<br>HI 25–27 °C | • SPF 30+ dan kacamata hitam<br>• Cari teduh saat terik<br>• Bawa botol minum<br>• Minum sebelum haus<br>• Mendung tidak mengurangi risiko UV<br>• Bawa payung |
+| **Malam** | 18:00–24:00 | Tidak ada | **24,6 °C** Aman | HI 24–25 °C | • Tabir surya tidak diperlukan |
 
 <sub>Data: Open-Meteo. Angka adalah keluaran model, bukan pengukuran sensor di ITB; lihat [METODOLOGI.md](METODOLOGI.md) untuk asumsi dan ketidakpastian.</sub>
 <!-- TODAY:END -->
@@ -37,18 +37,18 @@ Pemantauan intensitas sinar UV dan heat index di kampus ITB Ganesha, Bandung, pe
 |---:|---:|---:|---:|---:|---:|
 | 05:00 | 0,0 | 22,4 | 21,8 | 90 | 99 |
 | 06:00 | 0,1 | 23,0 | 22,4 | 88 | 100 |
-| 07:00 | 0,7 | 23,6 | 22,9 | 89 | 100 |
-| 08:00 | 2,5 | 24,2 | 23,5 | 86 | 100 |
-| 09:00 | 4,7 | 24,6 | 24,0 | 84 | 100 |
-| 10:00 | 6,5 | 26,6 | 26,0 | 74 | 99 |
-| 11:00 | 7,3 | 29,8 | 27,7 | 67 | 97 |
-| 12:00 | 6,2 | 30,3 | 28,4 | 62 | 100 |
-| 13:00 | 6,8 | 25,2 | 24,5 | 84 | 100 |
-| 14:00 | 6,7 | 26,1 | 25,5 | 78 | 100 |
-| 15:00 | 4,8 | 24,7 | 24,1 | 83 | 100 |
-| 16:00 | 2,9 | 23,6 | 22,9 | 89 | 100 |
-| 17:00 | 1,2 | 23,3 | 22,6 | 93 | 100 |
-| 18:00 | 0,2 | 23,3 | 22,5 | 94 | 100 |
+| 07:00 | 0,7 | 24,1 | 23,4 | 88 | 98 |
+| 08:00 | 2,6 | 25,8 | 25,2 | 78 | 98 |
+| 09:00 | 4,9 | 28,0 | 26,4 | 72 | 97 |
+| 10:00 | 6,4 | 29,5 | 27,6 | 66 | 98 |
+| 11:00 | 7,1 | 28,8 | 27,2 | 65 | 100 |
+| 12:00 | 6,8 | 25,8 | 25,2 | 79 | 100 |
+| 13:00 | 5,9 | 25,4 | 24,8 | 78 | 100 |
+| 14:00 | 5,0 | 26,9 | 26,3 | 73 | 100 |
+| 15:00 | 3,9 | 25,4 | 24,8 | 79 | 100 |
+| 16:00 | 2,2 | 25,6 | 24,9 | 82 | 100 |
+| 17:00 | 1,0 | 25,0 | 24,3 | 85 | 100 |
+| 18:00 | 0,1 | 24,6 | 23,9 | 88 | 100 |
 <!-- HOURLY:END -->
 
 </details>
