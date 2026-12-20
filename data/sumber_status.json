@@ -1,34 +1,31 @@
 {
-  "diperbarui_wib": "2026-12-21 00:42",
+  "diperbarui_wib": "2026-12-21 04:29",
   "ensemble": {
     "dwd_icon_eps_ensemble_mean_seamless": {
-      "uv_index": "gagal: ValueError: spread kosong",
-      "temperature_2m": "ok",
-      "relative_humidity_2m": "ok",
-      "cloud_cover": "ok"
+      "temperature_2m": "gagal: HTTPError: HTTP 429",
+      "relative_humidity_2m": "gagal: HTTPError: HTTP 429",
+      "cloud_cover": "gagal: HTTPError: HTTP 429",
+      "uv_index": "gagal: HTTPError: HTTP 429"
     },
     "ecmwf_ifs025_ensemble_mean": {
-      "uv_index": "gagal: ValueError: spread kosong",
-      "temperature_2m": "ok",
-      "relative_humidity_2m": "ok",
-      "cloud_cover": "ok"
+      "temperature_2m": "gagal: HTTPError: HTTP 429",
+      "relative_humidity_2m": "gagal: HTTPError: HTTP 429",
+      "cloud_cover": "gagal: HTTPError: HTTP 429",
+      "uv_index": "gagal: HTTPError: HTTP 429"
     },
     "gfs025_ensemble_mean": {
-      "temperature_2m": "gagal: HTTPError: 400 Client Error: Bad Request for url: https://ensemble-api.open-meteo.com/v1/ensemble?latitude=-6.8915&longitude=107.61",
-      "relative_humidity_2m": "gagal: HTTPError: 400 Client Error: Bad Request for url: https://ensemble-api.open-meteo.com/v1/ensemble?latitude=-6.8915&longitude=107.61",
-      "cloud_cover": "gagal: HTTPError: 400 Client Error: Bad Request for url: https://ensemble-api.open-meteo.com/v1/ensemble?latitude=-6.8915&longitude=107.61",
-      "uv_index": "gagal: HTTPError: 400 Client Error: Bad Request for url: https://ensemble-api.open-meteo.com/v1/ensemble?latitude=-6.8915&longitude=107.61"
+      "temperature_2m": "gagal: HTTPError: HTTP 429",
+      "relative_humidity_2m": "gagal: HTTPError: HTTP 429",
+      "cloud_cover": "gagal: HTTPError: HTTP 429",
+      "uv_index": "gagal: HTTPError: HTTP 429"
     },
     "gem_global_ensemble_mean": {
-      "temperature_2m": "gagal: HTTPError: 400 Client Error: Bad Request for url: https://ensemble-api.open-meteo.com/v1/ensemble?latitude=-6.8915&longitude=107.61",
-      "relative_humidity_2m": "gagal: HTTPError: 400 Client Error: Bad Request for url: https://ensemble-api.open-meteo.com/v1/ensemble?latitude=-6.8915&longitude=107.61",
-      "cloud_cover": "gagal: HTTPError: 400 Client Error: Bad Request for url: https://ensemble-api.open-meteo.com/v1/ensemble?latitude=-6.8915&longitude=107.61",
-      "uv_index": "gagal: ReadTimeout: HTTPSConnectionPool(host='ensemble-api.open-meteo.com', port=443): Read timed out. (read timeout=60)"
+      "temperature_2m": "gagal: HTTPError: HTTP 429",
+      "relative_humidity_2m": "gagal: HTTPError: HTTP 429",
+      "cloud_cover": "gagal: HTTPError: HTTP 429",
+      "uv_index": "gagal: HTTPError: HTTP 429"
     }
   },
   "cams": "ok",
-  "ensemble_model_ok": [
-    "dwd_icon_eps_ensemble_mean_seamless",
-    "ecmwf_ifs025_ensemble_mean"
-  ]
+  "ensemble_model_ok": []
 }
