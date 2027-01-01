@@ -10,19 +10,19 @@ Pemantauan intensitas sinar UV dan heat index di kampus ITB Ganesha, Bandung, pe
 ## Kondisi hari ini
 
 <!-- TODAY:START -->
-**Jumat, 1 Januari 2027** · 05:07 WIB
+**Jumat, 1 Januari 2027** · 10:09 WIB
 
 | Puncak UV | Jam proteksi | Heat index maks |
 |---|---|---|
-| **9,2** Sangat tinggi (13:00) | 09:00–17:00 | **28,8 °C** Waspada |
+| **8,9** Sangat tinggi (12:00) | 09:00–17:00 | **28,8 °C** Waspada |
 
 | Segmen | Jam (WIB) | UV maks | Heat index maks | Std | Tindakan |
 |---|---|---|---|---|---|
-| **Dini hari** (berlangsung) | 00:00–06:00 | Tidak ada | **22,7 °C** Aman | HI 22–24 °C | • Tabir surya tidak diperlukan |
-| **Pagi** | 06:00–10:00 | **4,5** Sedang (09:00) | **24,2 °C** Aman | UV 3,1–4,5<br>HI 23–28 °C | • SPF 30+ dan kacamata hitam<br>• Cari teduh saat terik<br>• Bawa botol minum<br>• Minum sebelum haus<br>• Mendung tidak mengurangi risiko UV |
-| **Siang** | 10:00–15:00 | **9,2** Sangat tinggi (13:00) | **28,8 °C** Waspada | UV 6,7–9,2<br>HI 26–31 °C | • Hindari luar ruang tanpa naungan<br>• Bila perlu SPF 50+, topi, pakaian menutup<br>• Bawa botol minum<br>• Minum sebelum haus<br>• Mendung tidak mengurangi risiko UV |
-| **Sore** | 15:00–18:00 | **6,2** Tinggi (15:00) | **28,1 °C** Waspada | UV 1,2–6,2<br>HI 24–32 °C | • SPF 50+, topi, lengan panjang<br>• Ulangi tiap 2 jam<br>• Minum ±250 ml tiap jam secara perlahan<br>• Kurangi aktivitas berat<br>• Mendung tidak mengurangi risiko UV |
-| **Malam** | 18:00–24:00 | **0,5** Tidak ada (18:00) | **24,5 °C** Aman | UV 0,0–0,5<br>HI 23–26 °C | • Tabir surya tidak diperlukan |
+| **Dini hari** | 00:00–06:00 | Tidak ada | **22,9 °C** Aman | HI 22–24 °C | • Tabir surya tidak diperlukan |
+| **Pagi** | 06:00–10:00 | **4,2** Sedang (09:00) | **23,8 °C** Aman | UV 3,1–4,2<br>HI 23–27 °C | • SPF 30+ dan kacamata hitam<br>• Cari teduh saat terik<br>• Bawa botol minum<br>• Minum sebelum haus<br>• Mendung tidak mengurangi risiko UV |
+| **Siang** (berlangsung) | 10:00–15:00 | **8,9** Sangat tinggi (12:00) | **28,8 °C** Waspada | UV 6,7–8,9<br>HI 27–31 °C | • Hindari luar ruang tanpa naungan<br>• Bila perlu SPF 50+, topi, pakaian menutup<br>• Bawa botol minum<br>• Minum sebelum haus<br>• Mendung tidak mengurangi risiko UV |
+| **Sore** | 15:00–18:00 | **6,5** Tinggi (15:00) | **28,0 °C** Waspada | UV 1,2–6,5<br>HI 24–32 °C | • SPF 50+, topi, lengan panjang<br>• Ulangi tiap 2 jam<br>• Bawa botol minum<br>• Minum sebelum haus<br>• Mendung tidak mengurangi risiko UV |
+| **Malam** | 18:00–24:00 | **0,5** Rendah (18:00) | **25,0 °C** Aman | UV 0,0–0,5<br>HI 24–26 °C | • Aman di luar ruang<br>• Tabir surya opsional |
 
 <sub>Data: Open-Meteo. Angka adalah keluaran model, bukan pengukuran sensor di ITB; lihat [METODOLOGI.md](METODOLOGI.md) untuk asumsi dan ketidakpastian.</sub>
 <!-- TODAY:END -->
@@ -35,20 +35,20 @@ Pemantauan intensitas sinar UV dan heat index di kampus ITB Ganesha, Bandung, pe
 <!-- HOURLY:START -->
 | Jam | UV | Heat index (°C) | Suhu (°C) | RH (%) | Awan (%) |
 |---:|---:|---:|---:|---:|---:|
-| 05:00 | 0,0 | 22,3 | 21,7 | 90 | 100 |
-| 06:00 | 0,0 | 22,3 | 21,8 | 87 | 100 |
-| 07:00 | 0,6 | 22,7 | 22,3 | 82 | 100 |
-| 08:00 | 1,9 | 23,4 | 23,0 | 79 | 100 |
-| 09:00 | 4,5 | 24,2 | 23,8 | 76 | 100 |
-| 10:00 | 6,7 | 25,2 | 24,8 | 71 | 91 |
-| 11:00 | 8,0 | 28,0 | 26,7 | 64 | 92 |
-| 12:00 | 8,9 | 28,0 | 26,7 | 65 | 84 |
-| 13:00 | 9,2 | 28,8 | 27,2 | 65 | 60 |
-| 14:00 | 8,0 | 28,6 | 26,9 | 69 | 77 |
-| 15:00 | 6,2 | 28,1 | 26,5 | 71 | 89 |
-| 16:00 | 4,0 | 26,3 | 25,8 | 71 | 91 |
-| 17:00 | 2,1 | 25,5 | 25,0 | 76 | 96 |
-| 18:00 | 0,5 | 24,5 | 23,8 | 85 | 82 |
+| 05:00 | 0,0 | 22,6 | 22,1 | 84 | 100 |
+| 06:00 | 0,0 | 22,3 | 21,9 | 84 | 77 |
+| 07:00 | 0,5 | 22,9 | 22,5 | 80 | 98 |
+| 08:00 | 1,4 | 23,4 | 23,0 | 77 | 100 |
+| 09:00 | 4,2 | 23,8 | 23,4 | 76 | 100 |
+| 10:00 | 6,5 | 24,6 | 24,3 | 71 | 99 |
+| 11:00 | 8,2 | 26,1 | 25,8 | 65 | 100 |
+| 12:00 | 8,9 | 28,2 | 27,0 | 61 | 100 |
+| 13:00 | 8,8 | 28,8 | 27,4 | 62 | 100 |
+| 14:00 | 7,9 | 28,5 | 27,1 | 64 | 100 |
+| 15:00 | 6,5 | 28,0 | 26,6 | 66 | 100 |
+| 16:00 | 4,2 | 26,1 | 25,6 | 72 | 100 |
+| 17:00 | 2,0 | 25,6 | 25,1 | 75 | 100 |
+| 18:00 | 0,5 | 25,0 | 24,4 | 80 | 100 |
 <!-- HOURLY:END -->
 
 </details>
